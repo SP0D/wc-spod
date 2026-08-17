@@ -4,7 +4,7 @@ Donate link: www.spod.com
 Tags: Print on demand, Dropshipping, Woocommerce, POD, Print, Print on demand Europe, Print on demand US, SPOD, T-Shirts, Spreadshirt, Apparel
 Requires at least: 4.6 - 5.7
 Tested up to: 6.2
-Stable tag: 2.1.0
+Stable tag: 2.1.6
 License: GPLv2 or later
 Requires PHP: 7.4
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -72,6 +72,9 @@ then
 * For other issues, feel free to contact us with a screenshot/screencast and your domain.
 
 == Changelog ==
+
+= 2.1.6 =
+* Security fix: added capability and nonce verification to the serversidefunction AJAX endpoint (CVE-2025-53291).
 
 = 2.1 =
 * Users having installed the SPOD plugin before 30th of January 2023 now have the possibility to migrate to the new, improved workflow. The old workflow will stop working in the next version, so we recommend following the steps shown in Wordpress Admin > SPOD.

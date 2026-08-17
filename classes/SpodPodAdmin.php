@@ -64,7 +64,10 @@ class SpodPodAdmin {
     public function enqueueScripts()
     {
         wp_enqueue_script('wc-spod-admin', plugin_dir_url(__FILE__) . '../admin/js/spod_pod-admin.js', array('jquery'), $this->version, false);
-        wp_localize_script('wc-spod-admin', 'ng_spod_pod_unique', ['ajaxurl' => admin_url('admin-ajax.php'),]);
+        wp_localize_script('wc-spod-admin', 'ng_spod_pod_unique', [
+            'ajaxurl' => admin_url('admin-ajax.php'),
+            'nonce' => wp_create_nonce('spod_serverside'),
+        ]);
     }
 
     /**
@@ -308,6 +311,11 @@ class SpodPodAdmin {
      */
     public function serversideAjax()
     {
+        if ( ! current_user_can('manage_woocommerce') ) {
+            wp_send_json(['notice' => 'error'], 403);
+        }
+        check_ajax_referer('spod_serverside', 'nonce');
+
         $return = [];
 
         // disconnect
