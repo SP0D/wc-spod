@@ -91,7 +91,8 @@ function disconnectPlugin() {
 		url: ng_spod_pod_unique.ajaxurl,
 		data: {
 			action: 'serversidefunction',
-			method: 'disconnect'
+			method: 'disconnect',
+			nonce: ng_spod_pod_unique.nonce
 		},
 		dataType: 'json',
 		success: function (returndata, textStatus, XMLHttpRequest) {},
@@ -108,6 +109,7 @@ function connectPlugin(token,import_product) {
 			method: 'connect',
 			import: import_product,
 			token: token,
+			nonce: ng_spod_pod_unique.nonce
 		},
 		dataType: 'json',
 		success: function (returndata, textStatus, XMLHttpRequest) {console.log(returndata)},

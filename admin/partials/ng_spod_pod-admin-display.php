@@ -13,7 +13,7 @@
     width="100%"
     height="500px"
     allowtransparency = "true"
-    src="https://app.spod.com/fulfillment/woo-commerce/module?shopUrl=<?php echo $shopUrl; ?>&apiKey=<?php echo $api_token; ?>&hmac=migrate"
+    src="https://app.spod.local/fulfillment/woo-commerce/module?shopUrl=<?php echo $shopUrl; ?>&apiKey=<?php echo $api_token; ?>&hmac=migrate"
     class="responsive-iframe">
 </iframe>
 <div class="ng-box-wrapper">

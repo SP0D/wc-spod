@@ -1,23 +1,23 @@
 <?php
 /**
- * @link              https://www.spod.com
+ * @link              http://www.spreadshop.com/spreadconnect?affiliateID=12890
  * @since             1.0.0
  * @package           wc-spod
  *
  * @wordpress-plugin
- * Plugin Name:       SPOD Plugin
- * Plugin URI:        https://www.spod.com/
+ * Plugin Name:       Spreadconnect
+ * Plugin URI:        http://www.spreadshop.com/spreadconnect?affiliateID=12890
  * Description:       Connect your WooCommerce Shop to the leading provider of whitelabel print-on-demand services. Get an automatic product, order and order status synchronisation and a seamless integration into your WooCommerce setup ready within minutes.
- * Version:           2.1.0
- * Author:            SPOD - Spreadshirt-Print-On-Demand
- * Author URI:        https://www.spod.com
+ * Version:           2.1.6
+ * Author:            Spreadconnect
+ * Author URI:        http://www.spreadshop.com/spreadconnect?affiliateID=12890
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain:       wc-spod
  * Domain Path:       /languages
  *
  * WC requires at least: 4.7
- * WC tested up to: 7.4.0
+ * WC tested up to: 8.2.2
  */
 
 // If this file is called directly, abort.
@@ -26,9 +26,20 @@ if ( ! defined( 'WPINC' ) ) {
 }
 
 /**
+*
+* Mark HPOS compatibility
+* @since 2.1.2
+*/
+add_action( 'before_woocommerce_init', function() {
+	if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+	}
+} );
+
+/**
  * Currently plugin version.
  */
-define( 'SPOD_POD_VERSION', '2.1.0' );
+define( 'SPOD_POD_VERSION', '2.1.6' );
 define( 'MIN_WORDPRESS_VERSION_REQUIRED', 4.8 );
 define( 'MIN_WOOCOMMERCE_VERSION_REQUIRED', 4.7);
 define( 'MIN_PHP_VERSION_REQUIRED', 5.6);

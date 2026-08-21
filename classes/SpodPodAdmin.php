@@ -64,7 +64,10 @@ class SpodPodAdmin {
     public function enqueueScripts()
     {
         wp_enqueue_script('wc-spod-admin', plugin_dir_url(__FILE__) . '../admin/js/spod_pod-admin.js', array('jquery'), $this->version, false);
-        wp_localize_script('wc-spod-admin', 'ng_spod_pod_unique', ['ajaxurl' => admin_url('admin-ajax.php'),]);
+        wp_localize_script('wc-spod-admin', 'ng_spod_pod_unique', [
+            'ajaxurl' => admin_url('admin-ajax.php'),
+            'nonce' => wp_create_nonce('spod_serverside'),
+        ]);
     }
 
     /**
@@ -75,6 +78,8 @@ class SpodPodAdmin {
     public function addPages()
     {
         add_menu_page( __('SPOD', 'wc-spod'), __('SPOD','wc-spod'), 'manage_woocommerce', 'wc-spod', array(&$this, 'adminDisplay'), get_site_url(null, '/wp-content/plugins/wc-spod/admin/images/spod-icon-white.png'), 90 );
+        remove_menu_page('wc-spod');
+        add_menu_page( __('Spreadconnect', 'wc-spod'), __('Spreadconnect','wc-spod'), 'manage_woocommerce', 'wc-spod', array(&$this, 'adminDisplay'), get_site_url(null, '/wp-content/plugins/wc-spod/admin/images/spod-icon-white.png'), 90 );
     }
 
     /**
@@ -182,7 +187,7 @@ class SpodPodAdmin {
         $SpodRestApi = new SpodPodRestApiHandler();
         $WCRestApi = $SpodRestApi->checkRestApi();
         
-        if (!(trim($api_token)=='' && $WCRestApi == null)) {
+        if (!(trim($api_token)!=='' && $WCRestApi == null)) {
             $this->adminIframe();
         }
         else {
@@ -223,7 +228,7 @@ class SpodPodAdmin {
         $WCRestApi = $SpodRestApi->checkRestApi();
 
         if ($WCRestApi!==null) {
-            $hashmacUrl = 'https://app.spod.com/fulfillment/woo-commerce/module?shopUrl='.$shopUrl.'&apiKey=';
+            $hashmacUrl = 'https://app.spod.local/fulfillment/woo-commerce/module?shopUrl='.$shopUrl.'&apiKey=';
             $hmac = hash_hmac('sha256', $hashmacUrl, $WCRestApi->consumer_secret);
         }
 
@@ -232,7 +237,7 @@ class SpodPodAdmin {
 
 
     /**
-     * show submenu page support form
+     * show sub page support form
      *
      * @since      1.1.0
      */
@@ -308,6 +313,12 @@ class SpodPodAdmin {
      */
     public function serversideAjax()
     {
+        if (!current_user_can('manage_woocommerce')) {
+            wp_send_json(['notice' => 'forbidden'], 403);
+        }
+
+        check_ajax_referer('spod_serverside', 'nonce');
+
         $return = [];
 
         // disconnect
@@ -425,8 +436,8 @@ class SpodPodAdmin {
      */
     public function updateHeaders()
     {
-        header( "Content-Security-Policy: frame-src app.spod.com" );
-        header( "Content-Security-Policy: child-src app.spod.com" );
+        header( "Content-Security-Policy: frame-src app.spod.local" );
+        header( "Content-Security-Policy: child-src app.spod.local" );
     }
 
     /**
@@ -436,7 +447,7 @@ class SpodPodAdmin {
      */
     public function adminHttpHeaders()
     {
-        header( "Content-Security-Policy: frame-src app.spod.com" );
-        header( "Content-Security-Policy: child-src app.spod.com" );
+        header( "Content-Security-Policy: frame-src app.spod.local" );
+        header( "Content-Security-Policy: child-src app.spod.local" );
     }
 }
